@@ -366,7 +366,7 @@ func OnExec(ctx tracepoint.Exec) i32 {
 	if report.DiagnosticCount != 1 || !hasDiagnosticCode(report.Diagnostics, "HZN0100") {
 		t.Fatalf("diagnostics = %#v, want one HZN0100", report.Diagnostics)
 	}
-	if report.Diagnostics[0].Source == nil || !strings.Contains(report.Diagnostics[0].Source.Text, "return 0") {
+	if report.Diagnostics[0].Source == nil || !strings.Contains(report.Diagnostics[0].Source.Text, "if {") {
 		t.Fatalf("diagnostic source = %#v, want syntax source context", report.Diagnostics[0].Source)
 	}
 	if report.Diagnostics[0].Primary.File != "syntax_error.hzn" && string(report.Diagnostics[0].Primary.File) != sourcePath {
