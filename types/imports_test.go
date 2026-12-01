@@ -395,7 +395,7 @@ func OnExec(ctx tracepoint.Exec) i32 {
 	dep := parseTestPackage(t, "/dep/events", "events", map[string]string{
 		"events.hzn": `package events
 
-map events hash[u32]u64
+map events hash[u32, u64]
 `,
 	})
 	graph := ImportGraph{
