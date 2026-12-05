@@ -171,3 +171,23 @@ func testLanguage(t *testing.T) *gotreesitter.Language {
 	}
 	return lang
 }
+
+func TestLineCommentRangeExcludesCRLF(t *testing.T) {
+	lang := testLanguage(t)
+	for _, ending := range []string{"\n", "\r\n"} {
+		src := []byte("package probes // note" + ending + "const Limit u32 = 1" + ending)
+		tree, err := gotreesitter.NewParser(lang).Parse(src)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer tree.Release()
+		root := tree.RootNode()
+		if root == nil || root.HasError() || root.NamedChildCount() != 3 {
+			t.Fatalf("unexpected tree: %s", root.SExpr(lang))
+		}
+		comment := root.NamedChild(1)
+		if comment.Type(lang) != "line_comment" || string(src[comment.StartByte():comment.EndByte()]) != "// note" {
+			t.Errorf("line ending %q: comment source = %q", ending, src[comment.StartByte():comment.EndByte()])
+		}
+	}
+}
