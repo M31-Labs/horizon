@@ -554,5 +554,5 @@ func defineTokens(g *grammargen.Grammar) {
 		grammargen.Pat(`[^"]*`),
 		grammargen.Str(`"`),
 	)))
-	g.Define("line_comment", grammargen.Token(grammargen.Pat(`//[^\n]*`)))
+	g.Define("line_comment", grammargen.Token(grammargen.Pat(`//[^\r\n]*`)))
 }
